@@ -3,11 +3,11 @@ using ClientApp.Models;
 
 namespace ClientApp.Services;
 
-public class BackendService(IHttpClientFactory factory)
+public class BackendService(HttpClient client)
 {
     public async Task<List<Product>> GetProducts()
     {
-        var client = factory.CreateClient("BackendService");
-        return await client.GetFromJsonAsync<List<Product>>("/api/products") ?? [];
+        var products = await client.GetFromJsonAsync<List<Product>>("http://localhost:5023/api/products");
+        return products ?? [];
     }
 }
