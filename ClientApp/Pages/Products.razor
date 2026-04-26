@@ -1,0 +1,51 @@
+@page "/Products"
+@using ClientApp.Models
+@using ClientApp.Services
+@inject BackendService BackendService
+
+<h3>Products</h3>
+@if (_products is null)
+{
+    <h3>Loading data...</h3>
+}
+else
+{
+    @if (_products.Count == 0)
+    {
+        <h3>No products available.</h3>
+    }
+    else
+    {
+        <table>
+            <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var product in _products)
+            {
+                <tr>
+                    <td>@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Price</td>
+                    <td>@product.Stock</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    private List<Product>? _products;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _products = await BackendService.GetProducts();
+    }
+
+}
